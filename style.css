@@ -200,3 +200,141 @@ canvas {
         font-size: 9px;
     }
 }
+
+/* Mobile optimisation */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+        min-height: 100dvh;
+    }
+
+    .game-wrapper {
+        max-width: 100%;
+    }
+
+    .game-card {
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .canvas-container {
+        width: 100%;
+        touch-action: none;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+    }
+
+    #startButton {
+        min-height: 45px;
+        padding: 12px 30px;
+    }
+
+    .game-footer {
+        font-size: 9px;
+    }
+}
+
+/* Romantic welcome screen */
+
+.love-label {
+    color: #ec4899 !important;
+    font-size: 10px !important;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px !important;
+}
+
+.made-with-love {
+    color: #f472b6 !important;
+    font-size: 10px !important;
+    margin: 15px 0 0 !important;
+    font-style: italic;
+}
+
+.overlay-content {
+    border: 2px solid #fce7f3;
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.2);
+}
+
+#startButton {
+    background: linear-gradient(135deg, #ec4899, #f97316);
+    box-shadow: 0 5px 15px rgba(236, 72, 153, 0.2);
+}
+
+#startButton:hover {
+    background: linear-gradient(135deg, #db2777, #ea580c);
+}
+
+/* Secret romantic message */
+
+.secret-message {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 10;
+}
+
+.secret-message.show {
+    display: flex;
+}
+
+.secret-card {
+    background: linear-gradient(135deg, #fff1f2, #fce7f3);
+    padding: 30px 22px;
+    border-radius: 22px;
+    text-align: center;
+    width: 100%;
+    max-width: 290px;
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.3);
+    animation: secretPop 0.5s ease;
+}
+
+.secret-heart {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.secret-card h2 {
+    color: #db2777;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.secret-card p {
+    color: #831843;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#continueButton {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@keyframes secretPop {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
