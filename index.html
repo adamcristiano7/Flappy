@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Sky</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-wrapper">
+
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">ARCADE GAME</p>
+                <h1>Flappy Sky <span>🐦</span></h1>
+                <p class="subtitle">Fly high. Dodge obstacles. Beat your best!</p>
+            </div>
+        </header>
+
+        <section class="game-card">
+
+            <div class="scoreboard">
+                <div class="score-box">
+                    <span>SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="score-box best-box">
+                    <span>BEST</span>
+                    <strong id="best">0</strong>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+                <div class="game-overlay" id="overlay">
+                    <div class="overlay-content">
+                        <div class="bird-icon">🐤</div>
+                        <h2 id="overlayTitle">Ready to Fly?</h2>
+                        <p id="overlayText">
+                            Tap or press SPACE to start your adventure!
+                        </p>
+                        <button id="startButton">START GAME</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <p>🖱️ Click / SPACE to fly</p>
+                <p>🚀 Avoid the pipes!</p>
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            Made with ❤️ using HTML, CSS & JavaScript
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

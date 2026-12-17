@@ -1,0 +1,202 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff, #dbeafe);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #17324d;
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 470px;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    color: #0284c7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+h1 span {
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.game-card {
+    background: white;
+    padding: 18px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(30, 64, 175, 0.12);
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.score-box {
+    flex: 1;
+    background: #eff6ff;
+    padding: 12px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.score-box span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+.score-box strong {
+    font-size: 25px;
+    color: #0284c7;
+}
+
+.best-box {
+    background: #fff7ed;
+}
+
+.best-box strong {
+    color: #ea580c;
+}
+
+.canvas-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #7dd3fc;
+    line-height: 0;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 35, 60, 0.38);
+    text-align: center;
+    padding: 20px;
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: white;
+    padding: 28px 20px;
+    width: 100%;
+    max-width: 290px;
+    border-radius: 22px;
+    line-height: 1.5;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.bird-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.overlay-content h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.overlay-content p {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+#startButton {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#startButton:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 17px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.page-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .game-card {
+        padding: 12px;
+    }
+
+    .game-footer {
+        font-size: 9px;
+    }
+}
