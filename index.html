@@ -1,27 +1,40 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flappy Sky</title>
+
+    <title>Game Burung - For Dafinah ❤️</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="game-wrapper">
 
+        <!-- HEADER -->
         <header class="game-header">
             <div>
-                <p class="eyebrow">ARCADE GAME</p>
+                <p class="eyebrow">A LITTLE GAME MADE WITH LOVE</p>
+
                 <h1>Flappy Sky <span>🐦</span></h1>
-                <p class="subtitle">Fly high. Dodge obstacles. Beat your best!</p>
+
+                <p class="subtitle">
+                    Fly high. Dodge obstacles. Beat your best!
+                </p>
             </div>
         </header>
 
+
+        <!-- GAME SECTION -->
         <section class="game-card">
 
+            <!-- SCOREBOARD -->
             <div class="scoreboard">
+
                 <div class="score-box">
                     <span>SCORE</span>
                     <strong id="score">0</strong>
@@ -31,37 +44,121 @@
                     <span>BEST</span>
                     <strong id="best">0</strong>
                 </div>
+
             </div>
 
+
+            <!-- GAME CANVAS -->
             <div class="canvas-container">
-                <canvas id="gameCanvas" width="400" height="600"></canvas>
 
+                <canvas
+                    id="gameCanvas"
+                    width="400"
+                    height="600">
+                </canvas>
+
+
+                <!-- WELCOME SCREEN -->
                 <div class="game-overlay" id="overlay">
+
                     <div class="overlay-content">
-                        <div class="bird-icon">🐤</div>
-                        <h2 id="overlayTitle">Ready to Fly?</h2>
-                        <p id="overlayText">
-                            Tap or press SPACE to start your adventure!
+
+                        <div class="bird-icon">🐤❤️</div>
+
+                        <p class="love-label">
+                            A LITTLE SURPRISE FOR YOU
                         </p>
-                        <button id="startButton">START GAME</button>
+
+                        <h2 id="overlayTitle">
+                            Hey Dafinah! ❤️
+                        </h2>
+
+                        <p id="overlayText">
+                            AR made this little game
+                            just for you.
+
+                            Ready for a little adventure?
+                        </p>
+
+                        <button id="startButton">
+                            LET'S PLAY ❤️
+                        </button>
+
+                        <p class="made-with-love">
+                            Made with love, just for you.
+                        </p>
+
                     </div>
+
                 </div>
+
+
+                <!-- SECRET MESSAGE AT 10 POINTS -->
+                <div
+                    class="secret-message"
+                    id="secretMessage">
+
+                    <div class="secret-card">
+
+                        <div class="secret-heart">
+                            💖
+                        </div>
+
+                        <p class="love-label">
+                            A SPECIAL SURPRISE
+                        </p>
+
+                        <h2>
+                            Surprise, Dafinah!
+                        </h2>
+
+                        <p>
+                            You made it to 10!
+
+                            But honestly, you're my
+                            favourite achievement. ❤️
+                        </p>
+
+                        <button id="continueButton">
+                            KEEP PLAYING 🐤
+                        </button>
+
+                        <p class="made-with-love">
+                            I love Dafinah ♥
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
+
+            <!-- GAME INSTRUCTIONS -->
             <div class="game-footer">
+
                 <p>🖱️ Click / SPACE to fly</p>
+
                 <p>🚀 Avoid the pipes!</p>
+
             </div>
 
         </section>
 
+
+        <!-- FOOTER -->
         <footer class="page-footer">
-            Made with ❤️ using HTML, CSS & JavaScript
+
+            From AR with ❤️ especially for Dafinah
+
         </footer>
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
-</html>
+
+</html>m
