@@ -1,4 +1,3 @@
-
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -9,6 +8,12 @@ const overlay = document.getElementById("overlay");
 const overlayTitle = document.getElementById("overlayTitle");
 const overlayText = document.getElementById("overlayText");
 const startButton = document.getElementById("startButton");
+
+const secretMessage = document.getElementById("secretMessage");
+const continueButton = document.getElementById("continueButton");
+
+let secretShown = false;
+
 
 // Game settings
 const WIDTH = 400;
@@ -249,13 +254,25 @@ function updateGame() {
         pipe.x -= speed;
 
         // Score
-        if (!pipe.scored && pipe.x + PIPE_WIDTH < bird.x) {
+        
+if (!pipe.scored && pipe.x + PIPE_WIDTH < bird.x) {
 
-            score++;
-            pipe.scored = true;
+    score++;
+    pipe.scored = true;
 
-            scoreElement.textContent = score;
-        }
+    scoreElement.textContent = score;
+
+    // Special surprise at 10 points
+    if (score === 10 && !secretShown) {
+
+        secretShown = true;
+
+        gameState = "paused";
+
+        secretMessage.classList.add("show");
+    }
+}
+
 
     });
 
@@ -326,7 +343,9 @@ function flap() {
 // =================================
 
 function startGame() {
+secretShown = false;
 
+secretMessage.classList.remove("show");
     cancelAnimationFrame(animationId);
 
     bird.y = 280;
@@ -352,30 +371,48 @@ function startGame() {
 // GAME OVER
 // =================================
 
+
 function endGame() {
 
     if (gameState !== "playing") return;
 
     gameState = "over";
 
+    let newRecord = false;
+
     if (score > bestScore) {
 
         bestScore = score;
+        newRecord = true;
 
         localStorage.setItem("flappyBest", bestScore);
 
         bestElement.textContent = bestScore;
     }
 
-    overlayTitle.textContent = "Game Over!";
+    overlayTitle.textContent = newRecord
+        ? "You're Amazing, Dafinah! 💖"
+        : "Aww, Don't Give Up! ❤️";
 
-    overlayText.textContent =
-        `Your score: ${score} | Best score: ${bestScore}`;
+    if (newRecord) {
 
-    startButton.textContent = "PLAY AGAIN";
+        overlayText.textContent =
+            `New personal best: ${score}! 
+            You did amazing, Dafinah! Keep shining! ✨`;
+
+    } else {
+
+        overlayText.textContent =
+            `Your score: ${score} | Best: ${bestScore}. 
+            No matter the score, you will always be special. ❤️`;
+
+    }
+
+    startButton.textContent = "PLAY AGAIN ❤️";
 
     overlay.classList.remove("hidden");
 }
+
 
 // =================================
 // USER CONTROLS
@@ -415,3 +452,13 @@ startButton.addEventListener("click", startGame);
 
 drawBackground();
 drawBird();
+
+continueButton.addEventListener("click", () => {
+
+    secretMessage.classList.remove("show");
+
+    gameState = "playing";
+
+    gameLoop();
+
+});
